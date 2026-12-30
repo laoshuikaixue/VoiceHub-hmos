@@ -1,7 +1,7 @@
 @Component
 export struct DebugInfo {
   @Link showDebugInfo: boolean;
-  @Prop debugMessages: string[];
+  @Link debugMessages: string[];
   
   // 事件回调函数
   onClearDebugMessages?: () => void;
@@ -46,23 +46,25 @@ export struct DebugInfo {
         .width('100%')
         .margin({ bottom: 8 })
         
-        Scroll() {
-          Column() {
-            ForEach(this.debugMessages, (message: string, index: number) => {
-              Text(message)
-                .fontSize(10)
-                .fontColor('#cccccc')
-                .width('100%')
-                .textAlign(TextAlign.Start)
-                .margin({ bottom: 2 })
-                .padding({ left: 6, right: 6, top: 2, bottom: 2 })
-                .backgroundColor(index % 2 === 0 ? 'rgba(255,255,255,0.05)' : 'rgba(255,255,255,0.1)')
-                .borderRadius(4)
-            }, (message: string, index: number) => `debug_${index}`)
-          }
-          .alignItems(HorizontalAlign.Start)
+        List() {
+          Repeat<string>(this.debugMessages)
+            .each((entry: RepeatItem<string>) => {
+              ListItem() {
+                Text(entry.item)
+                  .fontSize(10)
+                  .fontColor('#cccccc')
+                  .width('100%')
+                  .textAlign(TextAlign.Start)
+                  .margin({ bottom: 2 })
+                  .padding({ left: 6, right: 6, top: 2, bottom: 2 })
+                  .backgroundColor(entry.index % 2 === 0 ? 'rgba(255,255,255,0.05)' : 'rgba(255,255,255,0.1)')
+                  .borderRadius(4)
+              }
+            })
+            .key((message: string, index: number) => `debug_${index}`)
+            .virtualScroll()
         }
-        .scrollable(ScrollDirection.Vertical)
+        .width('100%')
         .scrollBar(BarState.Auto)
         .height(120)
       }
