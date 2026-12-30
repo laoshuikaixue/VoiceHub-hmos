@@ -1726,7 +1726,7 @@ struct Index {
       // 调试信息组件
       DebugInfo({
         showDebugInfo: $showDebugInfo,
-        debugMessages: this.debugMessages,
+        debugMessages: $debugMessages,
         onClearDebugMessages: this.clearDebugMessages.bind(this)
       })
     }
